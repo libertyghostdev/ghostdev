@@ -1,5 +1,6 @@
 .mcp.json
 .claude-plugin/plugin.json
+agents/architecte.md
 agents/dessinateur.md
 agents/machine-a-app.md
 hooks/hooks.json
@@ -9,6 +10,7 @@ outils/navigateur/pas.mjs
 scripts/actif.sh
 scripts/arrets.sh
 scripts/blocage.sh
+scripts/cerveau.sh
 scripts/chemins.sh
 scripts/consultation.sh
 scripts/demarrage.sh
@@ -25,6 +27,7 @@ scripts/sante.sh
 scripts/sauvegarde.sh
 scripts/socle.sh
 scripts/sos-attente.sh
+scripts/tests-cerveau.sh
 scripts/tests-garde-fou.sh
 scripts/tests-maj.sh
 scripts/tests-sante.sh

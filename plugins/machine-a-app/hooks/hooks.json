@@ -1,5 +1,5 @@
 {
-  "description": "GhostDev : contexte de démarrage et mise à jour, rappel de phase, garde-fou avant chaque geste (bloque ce qui détruit, autorise le reste quand la personne a donné la main, et le diagnostic du SOS envoyé avant la fin du tour). V2 : guide consulté à chaque message, la stratégie lue avant le premier geste qui change quelque chose, la mémoire du projet après guide, la fiche d'un geste connu, les étapes d'après rappelées une fois, le compteur de blocage.",
+  "description": "GhostDev : contexte de démarrage et mise à jour, rappel de phase, garde-fou avant chaque geste (bloque ce qui détruit, autorise le reste quand la personne a donné la main, et le diagnostic du SOS envoyé avant la fin du tour). V2 : guide consulté à chaque message, la stratégie lue avant le premier geste qui change quelque chose, la mémoire du projet après guide, la fiche d'un geste connu, les étapes d'après rappelées une fois, le compteur de blocage. Abonnement Pro : l'architecte pense sur Opus, le dessinateur écrit sur Sonnet, un sous-agent à la fois.",
   "hooks": {
     "SessionStart": [
       {
@@ -34,6 +34,12 @@
         "matcher": "Bash|Edit|Write|MultiEdit",
         "hooks": [
           {"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/fiches.sh\"", "timeout": 5}
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/cerveau.sh\"", "timeout": 5}
         ]
       }
     ],
@@ -94,6 +100,13 @@
         "matcher": "Bash",
         "hooks": [
           {"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/blocage.sh\"", "timeout": 5}
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/cerveau.sh\"", "timeout": 5}
         ]
       }
     ],
