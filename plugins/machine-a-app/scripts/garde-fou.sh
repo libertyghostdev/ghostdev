@@ -51,7 +51,9 @@ if [ -n "$outil" ] && [ "$outil" != "Bash" ]; then
       case "$page" in
         *prototype/*.html|*prototype*.html)
           case "$page" in /*) ;; *) page="$proj/$page" ;; esac
-          if ! grep -q 'name="ghostdev-prototype"' "$page" 2>/dev/null; then
+          # La phase 2 publie ses pages de style depuis prototype/ : le contrôle commence à la phase 3.
+          ph=$(sed -n -E 's/.*"phase" *: *([0-9]+).*/\1/p' "$proj/.machine-a-app/etat.json" 2>/dev/null | head -1)
+          if { [ "${ph:-0}" -ge 3 ] || [ -f "$proj/prototype/app.json" ]; } && ! grep -q 'name="ghostdev-prototype"' "$page" 2>/dev/null; then
             echo "GhostDev : ce prototype n'a pas été fabriqué par l'assembleur. Lance « python3 .machine-a-app/assembler-prototype.py . » (fiche EA-030) et publie prototype/index.html (son espace) ou prototype/partage.html (le lien à partager), jamais une page écrite à la main." >&2
             exit 2
           fi ;;

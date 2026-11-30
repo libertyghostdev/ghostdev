@@ -129,8 +129,10 @@ decision autorise "republier sa page" '{"tool_name":"Artifact","tool_input":{"fi
 mkdir -p "$proj/prototype"
 printf '<html><head><meta charset="utf-8">\n<meta name="ghostdev-prototype" content="partage"></head></html>' > "$proj/prototype/partage.html"
 printf '<html><body>menu fait main</body></html>' > "$proj/prototype/main.html"
+decision autorise "publier les styles en phase 2" '{"tool_name":"Artifact","tool_input":{"file_path":"'"$proj"'/prototype/main.html"}}'
+printf '{\n  "phase": 3,\n  "consentement": "main_libre"\n}' > "$proj/.machine-a-app/etat.json"
 decision autorise "publier le prototype assemble" '{"tool_name":"Artifact","tool_input":{"file_path":"prototype/partage.html"}}'
-decision bloque   "publier un prototype ecrit a la main" '{"tool_name":"Artifact","tool_input":{"file_path":"'"$proj"'/prototype/main.html"}}'
+decision bloque  "publier un prototype ecrit a la main" '{"tool_name":"Artifact","tool_input":{"file_path":"'"$proj"'/prototype/main.html"}}'
 decision autorise "recopier son etat dans sa page" '{"tool_name":"ArtifactData","tool_input":{"action":"set","collection":"projet","doc_id":"etat"}}'
 decision demande  "la premiere mise en ligne avec memoire et telechargements : Claude Code la fait confirmer" '{"tool_name":"Artifact","tool_input":{"file_path":".machine-a-app/tableau.html","capabilities":{"db":{},"downloads":true}}}'
 decision demande  "supprimer une ligne de sa page : a elle" '{"tool_name":"ArtifactData","tool_input":{"action":"delete","collection":"choix","doc_id":"a"}}'
