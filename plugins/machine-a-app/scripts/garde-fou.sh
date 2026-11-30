@@ -45,6 +45,17 @@ if [ -n "$outil" ] && [ "$outil" != "Bash" ]; then
     # mémoire et ses téléchargements (« capabilities »), que Claude Code fait toujours confirmer, une fois.
     Artifact|ArtifactData|ArtifactComments)
       printf '%s' "$plat" | grep -q -E '"action" *: *"delete"|"capabilities" *:' && exit 0
+      # Le prototype : seulement ce que fabrique assembler-prototype.py (le cadre fixe, les écrans vérifiés). Un
+      # prototype écrit à la main avait chaque fois son propre menu et des boutons morts (Anas, 30/11/2026).
+      page=$(printf '%s' "$plat" | sed -n -E 's/^.*"file_path" *: *"([^"]*)".*$/\1/p')
+      case "$page" in
+        *prototype/*.html|*prototype*.html)
+          case "$page" in /*) ;; *) page="$proj/$page" ;; esac
+          if ! grep -q 'name="ghostdev-prototype"' "$page" 2>/dev/null; then
+            echo "GhostDev : ce prototype n'a pas été fabriqué par l'assembleur. Lance « python3 .machine-a-app/assembler-prototype.py . » (fiche EA-030) et publie prototype/index.html (son espace) ou prototype/partage.html (le lien à partager), jamais une page écrite à la main." >&2
+            exit 2
+          fi ;;
+      esac
       autoriser ;;
     mcp__Claude_Browser__*|mcp__Claude_Code_iOS_Simulator__*) autoriser ;;
     WebFetch|WebSearch) autoriser ;;

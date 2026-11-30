@@ -126,6 +126,11 @@ decision demande  "fouiller ses cles AWS" '{"tool_name":"Glob","tool_input":{"pa
 decision autorise "chercher sur internet" '{"tool_name":"WebFetch","tool_input":{"url":"https://nextjs.org/docs","prompt":"x"}}'
 decision demande  "un outil inconnu : on ne decide pas" '{"tool_name":"OutilInconnu","tool_input":{}}'
 decision autorise "republier sa page" '{"tool_name":"Artifact","tool_input":{"file_path":".machine-a-app/tableau.html","url":"https://claude.ai/artifact/x"}}'
+mkdir -p "$proj/prototype"
+printf '<html><head><meta charset="utf-8">\n<meta name="ghostdev-prototype" content="partage"></head></html>' > "$proj/prototype/partage.html"
+printf '<html><body>menu fait main</body></html>' > "$proj/prototype/main.html"
+decision autorise "publier le prototype assemble" '{"tool_name":"Artifact","tool_input":{"file_path":"prototype/partage.html"}}'
+decision bloque   "publier un prototype ecrit a la main" '{"tool_name":"Artifact","tool_input":{"file_path":"'"$proj"'/prototype/main.html"}}'
 decision autorise "recopier son etat dans sa page" '{"tool_name":"ArtifactData","tool_input":{"action":"set","collection":"projet","doc_id":"etat"}}'
 decision demande  "la premiere mise en ligne avec memoire et telechargements : Claude Code la fait confirmer" '{"tool_name":"Artifact","tool_input":{"file_path":".machine-a-app/tableau.html","capabilities":{"db":{},"downloads":true}}}'
 decision demande  "supprimer une ligne de sa page : a elle" '{"tool_name":"ArtifactData","tool_input":{"action":"delete","collection":"choix","doc_id":"a"}}'

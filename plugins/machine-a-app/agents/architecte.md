@@ -19,8 +19,12 @@ le dis.
 Tu écris un seul fichier, `prototype/plans/<parcours>.md`, 150 lignes au plus :
 1. Le but du parcours en une phrase, et pour qui.
 2. Les écrans dans l'ordre, chacun avec : son titre, ce qui presse en haut, chaque bloc et son contenu réel (des
-   vrais textes et des vrais nombres cohérents entre eux, jamais « lorem »), chaque bouton et l'écran où il mène.
-3. Les états à montrer (vide, chargement, erreur, réussite) quand l'écran en a.
+   vrais textes et des vrais nombres cohérents entre eux, jamais « lorem »), chaque bouton et son geste (l'écran
+   où il mène, retour, un panneau qui monte, un message), chaque champ avec sa fausse donnée déjà remplie, le code
+   reçu par email compris : le prototype n'envoie rien et ne fait rien attendre. On le traverse en cliquant dans
+   l'écran, sans le menu.
+3. Les états à montrer (vide, erreur, réussite) quand l'écran en a : chacun est un écran à part, juste après lui.
+   L'espace admin, si le parcours en est un : ses écrans pour un ordinateur, avec son propre menu.
 4. Les choix de design qui ne se devinent pas : la hiérarchie, ce qui est mis en avant, ce qui est volontairement
    absent, et pourquoi.
 5. Pour chaque écran, une ligne « Pourquoi » et une ligne « Pour tes utilisateurs ».
