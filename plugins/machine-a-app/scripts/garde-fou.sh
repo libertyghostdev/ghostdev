@@ -127,6 +127,13 @@ if [ "$xcode_present" = 0 ] && { printf '%s' "$cmd" | grep -q -E 'xcodebuild|flu
   exit 2
 fi
 
+# Pareil pour une app React Native : ces commandes lancent Xcode sans le nommer, et échouent au bout de longues minutes.
+# `eas build` sans `--local` fabrique en ligne : il passe. Android passe toujours.
+if [ "$xcode_present" = 0 ] && printf '%s' "$cmd" | grep -q -E 'expo run:ios|react-native run-ios|pod-install|(npm|pnpm|yarn|bun)( run)? ios([[:space:];&|]|$)|eas[^;&|]* build[^;&|]*(ios[^;&|]*--local|--local[^;&|]*ios)'; then
+  echo "GhostDev : Xcode n'est pas sur cette machine, et on ne l'installe jamais pour la personne. Son app React Native s'essaie dans le navigateur, avec Expo Go, ou en version de développement fabriquée en ligne : lire_fiche(\"QR-06\"). Pour les stores, elle se fabrique en ligne : lire_fiche(\"EX-02\")." >&2
+  exit 2
+fi
+
 # 2. Les installateurs officiels que les fiches d'Anas prescrivent. Un « curl | sh » venu d'ailleurs reste bloqué.
 installateur_connu=0
 if printf '%s' "$cmd" | grep -q -E 'https://(dokploy\.com/install\.sh|get\.maestro\.mobile\.dev|rclone\.org/install\.sh|get\.docker\.com|storage\.googleapis\.com/flutter_infra_release|sh\.rustup\.rs|astral\.sh/uv/install\.sh)'; then

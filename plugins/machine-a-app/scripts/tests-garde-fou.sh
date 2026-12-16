@@ -44,6 +44,24 @@ essai bloque "compiler avec Xcode absent" 'xcodebuild -workspace ios/Runner.xcwo
 essai bloque "ouvrir Xcode absent" 'open -a Xcode ios/Runner.xcworkspace'
 essai bloque "installer Xcode par le Mac App Store" 'mas install 497799835'
 
+echo "=== Sans Xcode, une app React Native : l'iPhone bloque, le reste passe ==="
+essai bloque "Expo fabrique pour iPhone" 'npx expo run:ios'
+essai bloque "Expo fabrique pour iPhone, avec options" 'cd app && npx expo run:ios --device "iPhone 17" --port 8095'
+essai bloque "React Native sans Expo" 'npx react-native run-ios'
+essai bloque "le raccourci npm du projet" 'npm run ios'
+essai bloque "le raccourci yarn du projet" 'cd app && yarn ios'
+essai bloque "EAS sur sa machine, iPhone" 'eas build --platform ios --local'
+essai bloque "EAS sur sa machine, iPhone, autre ordre" 'npx eas-cli build --local -p ios --profile production'
+essai bloque "les pods d Expo" 'npx pod-install'
+essai passe "EAS en ligne, iPhone" 'eas build --platform ios --profile production'
+essai passe "EAS sur sa machine, Android" 'eas build --platform android --local'
+essai passe "Expo fabrique pour Android" 'npx expo run:android'
+essai passe "Expo ouvre l app" 'npx expo start --port 8095'
+essai passe "Expo prepare le web" 'npx expo export --platform web'
+essai passe "Expo prepare l iPhone sans fabriquer" 'npx expo export --platform ios'
+essai passe "un script dont le nom commence par ios" 'npm run ios:captures'
+essai passe "EAS en ligne puis un autre geste en local" 'eas build --platform ios && git config --local user.name'
+
 echo "=== Le systeme de sa machine : doit bloquer ==="
 essai bloque "sudo local" 'sudo apt-get install docker'
 essai bloque "chmod 777 partout" 'chmod -R 777 /'
