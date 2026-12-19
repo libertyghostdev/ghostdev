@@ -27,7 +27,7 @@ t="$gd/ghostdev-sauvegarde"
   if grep -qx '\.machine-a-app/\{0,1\}' "$gi"; then
     { grep -vx '\.machine-a-app/\{0,1\}' "$gi" || :; } > "$gi.tmp" && mv -f "$gi.tmp" "$gi"
   fi
-  for l in ".machine-a-app/coffre/" ".machine-a-app/sauvegardes/" ".machine-a-app/miroir/" ".machine-a-app/tmp/" ".env*" "!.env.example"; do
+  for l in ".machine-a-app/coffre/" ".machine-a-app/apports/" ".machine-a-app/sauvegardes/" ".machine-a-app/miroir/" ".machine-a-app/tmp/" ".env*" "!.env.example"; do
     grep -qxF "$l" "$gi" || printf '%s\n' "$l" >> "$gi"
   done
   # Le garde : si le coffre ou un .env pouvaient partir, rien ne part.
